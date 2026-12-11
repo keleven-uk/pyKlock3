@@ -1,25 +1,24 @@
 ###############################################################################################################
-#    eventsStore.py   Copyright (C) <2024-26>  <Kevin Scott>                                                  #
+#    jobStore.py   Copyright (C) <2026>  <Kevin Scott>                                                        #
+#                                                                                                             #
 #    For changes see history.txt                                                                              #
 #                                                                                                             #
-#    A store class for the saving and manipulation of events.                                                 #
+#    A store class for the saving and manipulation of jobe.                                                   #
 #                                                                                                             #
-#    An event is a named object that consists data and a due date and/or due time.                            #
+#    A job is a named object that consists name and path to a job.py.                                         #
 #                                                                                                             #
-#    an event -  a data item of each item in Headers, defined below.                                          #
+#    import src.classes.jobsStore as aj                                                                       #
 #                                                                                                             #
-#    import src.classes.eventsStore as es                                                                     #
-#                                                                                                             #
-#    eventsStore     = es.eventsStore()                                                                       #
+#    jobsStore     = es.jobsStore()                                                                           #
 #                                                                                                             #
 #    eventsStore.getHeaders           Retrieves the headers for display, as strings.                          #
-#    eventsStore.getCategories        Retrieves the categories for display, as strings.                       #
-#    eventsStore.addEvent(key, item)  Adds an event to the store.  Key = name, item = all data.               #
-#    eventsStore.getEvent(rowKey)     Retrieves an event matching name.                                       #
-#    eventsStore.getEvents()          Returns all events as a sorted list.                                    #
-#    eventsStore.saveFriends()        Saves the event store to disc in CSV format.                            #
+#    eventsStore.getInterval        Retrieves the intervals for display, as strings.                          #
+#    eventsStore.addJob(key, item)  Adds an event to the store.  Key = name, item = all data.                 #
+#    eventsStore.getJob(rowKey)     Retrieves an event matching name.                                         #
+#    eventsStore.getjobs()          Returns all events as a sorted list.                                      #
+#    eventsStore.saveJobs()        Saves the event store to disc in CSV format.                               #
 #                                                                                                             #
-#    The class should load the CSF file on start up, if not an empty sore is created.                         #
+#    The class should load the CSV file on start up, if not an empty sore is created.                         #
 #                                                                                                             #
 ###############################################################################################################
 #                                                                                                             #
@@ -53,8 +52,8 @@ class jobsStore():
         self.myConfig   = myConfig
         self.myLogger   = myLogger
         self.store      = {}         #  Create the store, an empty dictionary.
-        self.Headers    = ["Job Name", "Time Period", "Job"]
-        self.Categories = ["", "Check Server"]
+        self.Headers    = ["Job Name", "Time Interval", "Frequency", "Job"]
+        self.Interval   = ["Hourly"]
         self.storeName  = pp.JB_DATA_PATH
 
         self.loadJobs()
@@ -62,15 +61,15 @@ class jobsStore():
 # ------------------------------------------------------------------------------------- getHeaders --------------------
     @property
     def getHeaders(self):
-        """  Returns a list of accepted event Headers i.e. Name, Date Due, Time Due etc.
+        """  Returns a list of accepted job Headers i.e. Job Name, Time Interval, Frequency, Job etc.
         """
         return self.Headers
-# ------------------------------------------------------------------------------------- getCategories -----------------
+# ------------------------------------------------------------------------------------- getInterval -------------------
     @property
-    def getCategories(self):
-        """  Returns a list of accepted event Categories i.e. Birthday, Anniversary, Moto etc.
+    def getInterval(self):
+        """  Returns a list of accepted job Interval i.e. Hourly etc.
         """
-        return self.Categories
+        return self.Interval
 # ------------------------------------------------------------------------------------- getEvents ---------------------
     def getJobs(self):
         """  Retrieves jobs in list format.
@@ -93,15 +92,17 @@ class jobsStore():
     def loadJobs(self):
         """  Loads the jobs store from a text file in csv format.
         """
+        print(self.storeName)
         try:
             with open (self.storeName, "r", encoding="utf-8") as csvFile:
                 csvFile = csv.reader(csvFile)
-                for row in csvFile:
-                    key = f"{row[0]}"
-                    print(row)
-                    self.store[key] = row
+                for rows in csvFile:
+                    key = f"{rows[0]}"
+                    item = rows
+                    self.store[key] = item
 
         except FileNotFoundError:
+            print(" File not found, will use an empty Jobs store.")
             self.myLogger.info(" File not found, will use an empty Jobs store.")
 
 

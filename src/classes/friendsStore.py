@@ -60,41 +60,41 @@ class friendsStore():
         self.logger    = myLogger
 
         self.loadFriends()
-
+# ------------------------------------------------------------------------------------- getTitles ---------------------
     @property
     def getTitles(self):
         """  Returns a list of accepted friend titles i.e. Mt, Mrs etc.
         """
         return self.titles
-
+# ------------------------------------------------------------------------------------- getHeaders --------------------
     @property
     def getHeaders(self):
         """  Returns a list of accepted friend Headers i.e. First Name, Second Name etc.
         """
         return self.Headers
-
+# ------------------------------------------------------------------------------------- addFriends --------------------
     def addFriend(self, key, item):
         """   Stores friend data into the store.
         """
         self.store[key] = item
-
+# ------------------------------------------------------------------------------------- deleteFriends -----------------
     def deleteFriend(self, key):
         """   Deletes a friend from the store if it exist, if not ignore.
         """
         if key in self.store:
             del self.store[key]
-
+# ------------------------------------------------------------------------------------- numberOfFriends ---------------
     @property
     def numberOfFriends(self):
         """  Returns the number of friends in the store.
         """
         return len(self.store)
-
+# ------------------------------------------------------------------------------------- getFriend ---------------------
     def getFriend(self, key):
         """  Retrieves a single friend in list format.
         """
         return self.store[key]
-
+# ------------------------------------------------------------------------------------- getFriends --------------------
     def getFriends(self):
         """  Retrieves friends in list format.
         """
@@ -103,7 +103,7 @@ class friendsStore():
             lstFriends.append(self.store[key])
 
         return lstFriends
-
+# ------------------------------------------------------------------------------------- saveFriends -------------------
     def saveFriends(self):
         """  Saves the friend store to a text file in csv format.
         """
@@ -113,7 +113,7 @@ class friendsStore():
                 writer.writerow(self.store[key])
 
         self.logger.info(f" Saved FriendsStore with {len(self.store)} friends.")
-
+# ------------------------------------------------------------------------------------- loadFriends -------------------
     def loadFriends(self):
         """  Loads the friend store from a text file in csv format.
         """

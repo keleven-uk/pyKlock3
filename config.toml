@@ -1,14 +1,14 @@
 #   Configure file for pyKlock.py 
-#   (c) Kevin Scott   Written Wednesday 04 November 2026  21:53:33
+#   (c) Kevin Scott   Written Friday 11 December 2026  19:58:49
 #
 #   true and false are lower case 
 #
 [INFO]
-myVERSION = "2026.72"
+myVERSION = "2026.73"
 myNAME = "pyKlock"
 
 [APPLICATION]
-x_pos = 1006
+x_pos = 2537
 y_pos = 14
 width = 473
 height = 0

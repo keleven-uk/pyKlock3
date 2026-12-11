@@ -22,9 +22,9 @@
 # -*- coding: utf-8 -*-
 
 from PyQt6.QtWidgets import (QPushButton, QVBoxLayout, QHBoxLayout, QMainWindow, QFrame, QTableWidget,
-                             QTableWidgetItem, QMessageBox, QApplication)
+                             QTableWidgetItem, QApplication)
 
-import src.windows.eventsAdd as ae
+import src.windows.jobsAdd as aj
 
 class JobsViewer(QMainWindow):
     """  Display friends in a table in a separate window.
@@ -36,10 +36,10 @@ class JobsViewer(QMainWindow):
         self.config           = myConfig
         self.jobsStore        = jobsStore
         self.jobs             = self.jobsStore.getJobs()
-        self.eventsCategories = self.jobsStore.getCategories
+        self.jobsCategories   = self.jobsStore.getCategories
         self.tableHeaders     = self.jobsStore.getHeaders
         self.noHeaders        = len(self.tableHeaders)
-        self.eventsAdd        = None
+        self.jobsAdd          = None
 
         self.height      = 600
         self.width       = 200
@@ -67,16 +67,16 @@ class JobsViewer(QMainWindow):
         self.tableView.setColumnCount(self.noHeaders)
         self.tableView.setHorizontalHeaderLabels(self.tableHeaders)
 
-        btnAdd = QPushButton(text="Add an Event", parent=self)
-        #btnAdd.clicked.connect(self.addEvent)
+        btnAdd = QPushButton(text="Add an Job", parent=self)
+        btnAdd.clicked.connect(self.addJob)
 
-        btnEdit = QPushButton(text="Edit an Event", parent=self)
+        btnEdit = QPushButton(text="Edit an Job", parent=self)
         #btnEdit.clicked.connect(self.editEvent)
 
-        btnDelete = QPushButton(text="Delete an Event", parent=self)
+        btnDelete = QPushButton(text="Delete an Job", parent=self)
         #btnDelete.clicked.connect(self.deleteEvent)
 
-        btnRefresh = QPushButton(text="Refresh Events", parent=self)
+        btnRefresh = QPushButton(text="Refresh Jobs", parent=self)
         #btnRefresh.clicked.connect(self.refreshEvents)
 
         btnClose = QPushButton(text="Close", parent=self)
@@ -125,7 +125,15 @@ class JobsViewer(QMainWindow):
         self.yPos = int((self.screenSize.height() / 2) - (self.height / 2))
         self.setGeometry(self.xPos, self.yPos, self.width, self.height)
         self.setFixedSize(self.width, self.height)
-
+    # ----------------------------------------------------------------------------------------------------------------------- addEvent() ------------
+    def addJob(self):
+        """   Open the Add Jobs windows.
+        """
+        if self.jobsAdd is None:
+            self.jobsAdd = aj.AddJobs(self.logger, self.jobsCategories, self.tableHeaders)       #  Needs to be self. - to keep window alive.
+            self.jobsAdd.show()
+            self.jobsAdd.addNewJob.connect(self.addNewEvent)                                      #  Signal is fired when a friend is to be added.
+            self.jobsAdd.closeNewJob.connect(self.closeNewEvent)                                  #  Signal is fired when the addFriend window is closed.
 
 
  
